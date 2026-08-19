@@ -1,0 +1,167 @@
+/* 四页共用：全宽灰底壳 + 居中白卡片列 */
+.page-shell {
+  width: 100%;
+  height: 100%;
+  min-width: 0;
+  display: flex;
+  justify-content: center;
+  align-items: stretch;
+  padding: 16px;
+  box-sizing: border-box;
+  background: #eef2f7;
+}
+
+.page-panel {
+  width: 100%;
+  max-width: 800px;
+  height: 100%;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  background: #fff;
+  border: 1px solid #e2e8f0;
+  border-radius: 12px;
+  box-shadow: 0 4px 24px rgba(15, 23, 42, 0.06);
+  overflow: hidden;
+  box-sizing: border-box;
+}
+
+.page-panel .chat-header {
+  flex-shrink: 0;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 14px 20px;
+  background: #fff;
+  border-bottom: 1px solid #e2e8f0;
+}
+
+.page-panel .messages-wrap {
+  flex: 1;
+  overflow-y: auto;
+  min-height: 0;
+  min-width: 0;
+  padding: 20px 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  background: #f8fafc;
+}
+
+.page-panel .input-area {
+  flex-shrink: 0;
+  width: 100%;
+  padding: 14px 16px;
+  background: #fff;
+  border-top: 1px solid #e2e8f0;
+  display: flex;
+  gap: 10px;
+  align-items: flex-end;
+  box-sizing: border-box;
+}
+
+/* 边框放在外壳上，避免 textarea 滚动条切断右边框 */
+.page-panel .input-area .input-field {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  align-items: stretch;
+  border: 1px solid #e2e8f0;
+  border-radius: 12px;
+  background: #f8fafc;
+  overflow: hidden;
+  transition: border-color .15s, background .15s;
+}
+
+.page-panel .input-area .input-field:focus-within {
+  background: #fff;
+}
+
+.page-panel .input-area textarea {
+  flex: 1;
+  min-width: 0;
+  width: 100%;
+  resize: none;
+  border: none;
+  border-radius: 0;
+  padding: 10px 14px;
+  font-size: 14px;
+  font-family: inherit;
+  line-height: 22px; /* 10 + 22 + 10 = 42，避免单行误出滚动条 */
+  outline: none;
+  background: transparent;
+  min-height: 42px;
+  max-height: 120px;
+  overflow-y: auto;
+}
+
+.page-panel .input-area textarea:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+.page-panel .input-area .input-field:has(textarea:disabled) {
+  opacity: 0.85;
+}
+
+.page-panel .send-btn {
+  flex-shrink: 0;
+  min-width: 80px;
+  height: 42px;
+  padding: 0 14px;
+  border-radius: 12px;
+  border: none;
+  color: #fff;
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+  white-space: nowrap;
+}
+
+/* 助手气泡内 Markdown */
+.md-body {
+  font-size: 14px;
+  line-height: 1.7;
+  word-break: break-word;
+}
+.md-body > *:first-child { margin-top: 0; }
+.md-body > *:last-child { margin-bottom: 0; }
+.md-body p { margin: 0 0 0.6em; }
+.md-body ul,
+.md-body ol {
+  margin: 0.4em 0 0.6em;
+  padding-left: 1.35em;
+}
+.md-body li { margin: 0.2em 0; }
+.md-body strong { font-weight: 650; }
+.md-body code {
+  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+  font-size: 0.9em;
+  padding: 0.1em 0.35em;
+  border-radius: 4px;
+  background: #f1f5f9;
+}
+.md-body pre {
+  margin: 0.5em 0;
+  padding: 10px 12px;
+  border-radius: 8px;
+  overflow-x: auto;
+  background: #f1f5f9;
+}
+.md-body pre code {
+  padding: 0;
+  background: transparent;
+}
+
+@media (max-width: 640px) {
+  .page-shell {
+    padding: 0;
+    background: #f8fafc;
+  }
+  .page-panel {
+    max-width: none;
+    border: none;
+    border-radius: 0;
+    box-shadow: none;
+  }
+}
